@@ -1,4 +1,38 @@
 'use strict';
+/* Campaña de precios rebajados. Entre «desde» y «hasta» (hora de Madrid) la web enseña estos precios y luego vuelve sola a los normales.
+   El precio que se cobra lo decide el script de pedidos (CAMPANAS en Codigo.gs): las fechas y los precios tienen que coincidir. */
+const CAMPANA={nombre:'Green Friday',desde:'2026-11-26T00:00:00+01:00',hasta:'2026-11-29T23:59:59+01:00',
+  precios:{Camiseta:8,Sudadera:18,Braga:5},
+  texto:'Camisetas a 8 €, sudaderas a 18 € y bragas polares a 5 €. Hasta el domingo 29 a las 23:59.'};
+(function(){
+  const t=Date.now();if(t<Date.parse(CAMPANA.desde)||t>Date.parse(CAMPANA.hasta))return;
+  document.body.classList.add('en-campana');
+  const enPedidos=!!document.querySelector('#pedido-form');
+  const franja=document.createElement(enPedidos?'div':'a');franja.className='franja-campana';
+  if(!enPedidos)franja.href='pedidos.html';
+  const b=document.createElement('strong');b.textContent=CAMPANA.nombre;
+  const sp=document.createElement('span');sp.textContent=CAMPANA.texto;
+  franja.append(b,sp);
+  if(!enPedidos){const ir=document.createElement('span');ir.className='ir';ir.textContent='Ir a la tienda →';franja.append(ir);}
+  document.body.prepend(franja);
+  // Formulario: el total se calcula con data-precio.
+  document.querySelectorAll('input[data-producto]').forEach(i=>{const p=CAMPANA.precios[i.dataset.producto];if(p!=null)i.dataset.precio=String(p);});
+  document.querySelectorAll('fieldset').forEach(fs=>{
+    const i=fs.querySelector('input[data-producto]'),leg=fs.querySelector('.leg-precio');if(!i||!leg)return;
+    const p=CAMPANA.precios[i.dataset.producto];if(p==null)return;
+    const m=leg.textContent.match(/^(\d+) €(.*)$/);if(!m)return;
+    leg.textContent='';const s=document.createElement('s');s.textContent=m[1]+' €';const n=document.createElement('b');n.className='precio-campana';n.textContent=' '+p+' €';
+    leg.append(s,n,document.createTextNode(m[2]));
+  });
+  // Fichas de producto
+  const fichas={'Camiseta':'Camiseta','Sudadera':'Sudadera','Braga polar':'Braga'};
+  document.querySelectorAll('.productos article').forEach(a=>{
+    const h=a.querySelector('h2'),pr=a.querySelector('.precio');if(!h||!pr)return;
+    const p=CAMPANA.precios[fichas[h.textContent.trim()]];if(p==null)return;
+    const viejo=pr.textContent.trim();pr.textContent='';const s=document.createElement('s');s.textContent=viejo;
+    pr.append(s,document.createTextNode(' '+p+' €'));a.classList.add('rebajado');
+  });
+})();
 document.body.classList.add('js');
 const menuButton=document.querySelector('.menu-toggle');
 const menu=document.querySelector('#menu');
