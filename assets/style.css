@@ -545,5 +545,5 @@ a.franja-campana:hover .ir{text-decoration:none}
 .disp{display:block;margin-top:5px;font-size:12px;line-height:1.25;font-weight:700;border-radius:6px;padding:3px 6px;text-align:center}
 .disp-stock{background:#d5efc4;color:#174d32}
 .disp-camino{background:#fff2bf;color:#5c4a00}
-.disp-encargo{background:#eef0ec;color:#4a594f;font-weight:600}
+.disp-encargo{background:#e4eed8;color:#174d32}
 .disp-nota{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--marea-suave);color:var(--pizarra-honda);font-size:15px}

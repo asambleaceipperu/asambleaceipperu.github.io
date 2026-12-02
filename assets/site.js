@@ -171,11 +171,13 @@ document.querySelectorAll('[data-ig-cargar]').forEach(boton=>boton.addEventListe
   const form=document.querySelector('#pedido-form');
   const url=(window.ASAMBLEA_CONTACTO||{}).pedidos;
   if(!form||typeof url!=='string'||!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url))return;
+  // Textos que se ven en la web (mandan sobre los del script). Las chapas no llevan etiqueta: siempre se pueden hacer.
+  const TEXTOS={stock:'En stock',camino:'En camino · hasta 2 semanas',encargo:'Encargado · llega antes de 2 semanas'};
   window.__disponibilidad=function(d){
     if(!d||!d.ok||!d.estados)return;
-    const textos=d.textos||{};let alguna=false;
+    const textos=Object.assign({},d.textos||{},TEXTOS);let alguna=false;
     Object.keys(d.estados).forEach(function(clave){
-      const estado=d.estados[clave];if(!/^(stock|camino|encargo)$/.test(estado))return;
+      const estado=d.estados[clave];if(!/^(stock|camino|encargo)$/.test(estado)||/^chapa_/.test(clave))return;
       const input=form.querySelector('input[name="'+clave.replace(/"/g,'')+'"]');if(!input)return;
       const sitio=input.closest('label')||input.parentElement;if(!sitio||sitio.querySelector('.disp'))return;
       const s=document.createElement('small');s.className='disp disp-'+estado;s.textContent=String(textos[estado]||estado);
@@ -184,7 +186,7 @@ document.querySelectorAll('[data-ig-cargar]').forEach(boton=>boton.addEventListe
     if(alguna){
       const intro=form.querySelector('fieldset');
       if(intro&&!form.querySelector('.disp-nota')){const p=document.createElement('p');p.className='disp-nota';
-        p.textContent='Junto a cada talla verás si está en stock, en camino o hay que encargarla. Todo se puede reservar.';intro.before(p);}
+        p.textContent='Junto a cada talla verás si está en stock, en camino o encargada. Todo se puede reservar.';intro.before(p);}
     }
   };
   const s=document.createElement('script');s.src=url+'?disponibilidad=1&callback=__disponibilidad';s.async=true;
