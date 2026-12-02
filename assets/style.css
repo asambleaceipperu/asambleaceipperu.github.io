@@ -541,3 +541,9 @@ a.franja-campana:hover .ir{text-decoration:none}
 .productos .precio s,.leg-precio s{opacity:.55;font-weight:400;font-size:.7em;margin-right:4px}
 .productos article.rebajado{box-shadow:inset 0 0 0 3px var(--marea)}
 .precio-campana{color:var(--pizarra);background:var(--marea-suave);padding:0 6px;border-radius:6px}
+/* Disponibilidad por talla */
+.disp{display:block;margin-top:5px;font-size:12px;line-height:1.25;font-weight:700;border-radius:6px;padding:3px 6px;text-align:center}
+.disp-stock{background:#d5efc4;color:#174d32}
+.disp-camino{background:#fff2bf;color:#5c4a00}
+.disp-encargo{background:#eef0ec;color:#4a594f;font-weight:600}
+.disp-nota{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--marea-suave);color:var(--pizarra-honda);font-size:15px}
